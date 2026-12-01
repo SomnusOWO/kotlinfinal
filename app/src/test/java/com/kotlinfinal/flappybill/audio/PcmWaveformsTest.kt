@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+// [導覽 6] 合成音訊測試：驗證 9 種 PCM 波形皆有聲音輸出且未超出 16-bit 範圍
 class PcmWaveformsTest {
 
     @Test

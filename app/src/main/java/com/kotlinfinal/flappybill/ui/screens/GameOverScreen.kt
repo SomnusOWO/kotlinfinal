@@ -96,7 +96,7 @@ fun GameOverScreen(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                // Scoreboard & Medal Card
+                // [導覽 4 & 特色 4] 結算卡片：顯示總統勳章、本次得分、該難度最佳紀錄與破紀錄 NEW BEST! 標籤
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(18.dp),
@@ -160,7 +160,7 @@ fun GameOverScreen(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // 4-tile Run Statistics Grid
+                // [導覽 4] 本局四項統計數據：最高連擊、總統金印、老鷹衝刺次數、抵達時段
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -195,6 +195,7 @@ fun GameOverScreen(
 
                 Spacer(modifier = Modifier.height(18.dp))
 
+                // [導覽 4] 再玩一次按鈕：呼叫 engine.restartRun() 重置本局狀態並回到起飛畫面
                 Button(
                     onClick = onPlayAgain,
                     modifier = Modifier

@@ -79,7 +79,7 @@ fun StartScreen(
             .safeDrawingPadding()
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
-        // Top Utility Bar
+        // [導覽 4] 開始畫面頂部功能列：「自創特色 (4)」說明彈窗與靜音切換
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -207,6 +207,7 @@ fun StartScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    // [自創特色 4] 三段難度選擇按鈕：切換後同步更新上方顯示的該難度獨立最高紀錄
                     DifficultyMode.entries.forEach { mode ->
                         val selected = mode == selectedDifficulty
                         Surface(
@@ -248,6 +249,7 @@ fun StartScreen(
 
                 Spacer(modifier = Modifier.height(18.dp))
 
+                // [導覽 4] 開始飛行按鈕：由 TITLE 切換至 READY 準備起飛畫面
                 Button(
                     onClick = onStartGame,
                     modifier = Modifier
@@ -293,6 +295,7 @@ fun StartScreen(
     }
 }
 
+// [導覽 4] 四大自創特色展示彈窗：便於玩家與錄影展示快速瀏覽
 @Composable
 private fun FeaturesShowcaseDialog(onDismiss: () -> Unit) {
     AlertDialog(

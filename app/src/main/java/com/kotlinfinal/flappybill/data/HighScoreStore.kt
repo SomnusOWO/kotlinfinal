@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import com.kotlinfinal.flappybill.game.DifficultyMode
 import com.kotlinfinal.flappybill.game.ScoreRepository
 
+// [導覽 5 & 特色 4] SharedPreferences 持久化：以 best_score_{難度} 分開保存三段難度最高分與靜音設定
 /**
  * SharedPreferences-backed persistence for per-difficulty high scores,
  * last selected difficulty mode, and sound mute preference.

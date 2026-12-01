@@ -67,6 +67,7 @@ import com.kotlinfinal.flappybill.ui.theme.ParchmentCream
 import com.kotlinfinal.flappybill.ui.theme.PresidentialGold
 import com.kotlinfinal.flappybill.ui.theme.SkyCyan
 
+// [導覽 4] 防誤觸設計：HUD 按鈕於 awaitFirstDown 立即消耗觸控，避免事件穿透到底層畫布誤觸拍翅
 /**
  * Consumes pointer down immediately so HUD buttons never trigger an accidental bird flap
  * on the underlying FlappyBillCanvas.
@@ -224,7 +225,7 @@ fun GameHudOverlay(
                 Spacer(modifier = Modifier.height(6.dp))
             }
 
-            // Active status pills (Wind / Shield / Slow-Mo)
+            // [自創特色 1 & 2] 即時狀態膠囊：顯示氣流預警／吹風倒數、憲法護盾就緒與慢動作剩餘秒數
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -343,6 +344,7 @@ private fun StatusPill(
     }
 }
 
+// [自創特色 3] 右下角老鷹衝刺技能鈕：圓環顯示充能進度，滿 100% 按下立即無敵衝刺
 @Composable
 private fun DashAbilityButton(
     charge: Float,
@@ -416,6 +418,7 @@ private fun DashAbilityButton(
     }
 }
 
+// [導覽 4] 暫停選單遮罩：支援繼續飛行、重新開始與返回開始畫面
 @Composable
 private fun PauseOverlayDialog(
     onResume: () -> Unit,

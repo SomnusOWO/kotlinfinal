@@ -1,5 +1,6 @@
 package com.kotlinfinal.flappybill.game
 
+// [導覽 3] 遊戲五階段狀態機：TITLE(開始) -> READY(待命) -> PLAYING(遊玩) -> FALLING(墜落) -> GAME_OVER(結束)
 /** Lifecycle phase of a single game session. */
 enum class GamePhase {
     TITLE,
@@ -9,6 +10,7 @@ enum class GamePhase {
     GAME_OVER
 }
 
+// [自創特色 4] 三段難度模式（輕鬆觀光／經典致敬／總統挑戰）：各自擁有獨立重力、柱縫、速度與道具機率
 /**
  * Feature 4: Three selectable difficulty modes with independent best scores
  * and tailored physics/obstacle parameters.
@@ -71,6 +73,7 @@ enum class DifficultyMode(
     )
 }
 
+// [自創特色 1a] 華府動態晝夜：每 5 分依序循環切換 晨曦 -> 正午 -> 夕陽 -> 星夜
 /** Feature 1a: Dynamic National Mall time-of-day sky progression. */
 enum class TimeOfDayPhase(val displayName: String) {
     DAWN("晨曦華府"),
@@ -87,6 +90,7 @@ enum class TimeOfDayPhase(val displayName: String) {
     }
 }
 
+// [自創特色 1b] 季節氣流：上升／下沉改變垂直加速度，順風／逆風改變水平捲動倍率
 /** Feature 1b: Washington wind gusts that modify flight physics. */
 enum class WindType(
     val displayName: String,
@@ -101,6 +105,7 @@ enum class WindType(
     HEADWIND("逆風減速", "←", 0f, 0.80f)
 }
 
+// [自創特色 2] 三大總統道具：憲法護盾、冗長辯論慢動作、總統金印
 /** Feature 2: Collectible power-ups spawned along the National Mall. */
 enum class PowerUpType(val displayName: String, val badgeText: String) {
     SHIELD("憲法護盾", "SHIELD"),
@@ -108,6 +113,7 @@ enum class PowerUpType(val displayName: String, val badgeText: String) {
     GOLDEN_SEAL("總統金印", "+3 SEAL")
 }
 
+// [自創特色 4] 總統勳章等級：結算依分數頒發銅(5)／銀(15)／金(30)／白金(50)勳章
 /** Feature 4: Presidential Medal awarded at Game Over based on score. */
 enum class MedalTier(val displayName: String, val minScore: Int) {
     NONE("見習飛官", 0),
@@ -185,6 +191,7 @@ data class RunStats(
     val highestTimePhase: TimeOfDayPhase = TimeOfDayPhase.DAWN
 )
 
+// [導覽 3] 單向事件流：引擎每幀輸出事件給音效系統，與 Android/Compose 完全解耦
 sealed interface GameEvent {
     data object Flap : GameEvent
     data object Score : GameEvent
@@ -204,6 +211,7 @@ interface ScoreRepository {
     fun setLastDifficulty(difficulty: DifficultyMode)
 }
 
+// [導覽 3] 不可變畫面快照：每幀單向傳遞給 Compose Canvas 與 HUD 渲染
 data class GameSnapshot(
     val phase: GamePhase,
     val isPaused: Boolean,

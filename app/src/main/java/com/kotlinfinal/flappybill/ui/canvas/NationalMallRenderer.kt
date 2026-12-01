@@ -149,6 +149,7 @@ private const val FAR_STRIP_WIDTH = 280f
 private const val NEAR_STRIP_WIDTH = 620f
 private const val TREE_STRIP_WIDTH = 240f
 
+// [導覽 4] 100% 原創 Compose Canvas 繪圖（零外部圖檔版權疑慮）：由遠至近依序繪製四層視差場景與角色
 /** Renders the complete National Mall scene in virtual world coordinates. */
 fun DrawScope.renderFlappyBillWorld(snapshot: GameSnapshot) {
     val prevPal = paletteFor(snapshot.previousTimeOfDay)
@@ -183,6 +184,7 @@ fun DrawScope.renderFlappyBillWorld(snapshot: GameSnapshot) {
     drawFloatingPopups(snapshot)
 }
 
+// [導覽 4 & 特色 1] 動態天空漸層插值 (lerp)：隨晝夜切換太陽／彎月與夜晚閃爍星群
 private fun DrawScope.drawDynamicSky(snapshot: GameSnapshot, sky: SkyPalette) {
     val w = snapshot.worldWidth
     val h = GameConfig.GROUND_Y
@@ -298,6 +300,7 @@ private fun DrawScope.drawFarFederalSkyline(snapshot: GameSnapshot, sky: SkyPale
     }
 }
 
+// [導覽 4] 0.42x 中景華府五大地標：林肯紀念堂、華盛頓紀念碑(夜閃紅燈)、史密森尼城堡、白宮(夜亮窗燈)、國會大廈與波浪星條旗
 private fun DrawScope.drawNationalMallLandmarks(snapshot: GameSnapshot, sky: SkyPalette) {
     val groundY = GameConfig.GROUND_Y
     val scroll = snapshot.scrollDistance * 0.42f
@@ -483,6 +486,7 @@ private fun DrawScope.drawMallTrees(snapshot: GameSnapshot) {
     }
 }
 
+// [導覽 4 & 特色 3] 3D 凹槽大理石柱與金色柱頭；連擊中於柱縫中央顯示金色甜區引導
 private fun DrawScope.drawMarbleColumn(
     col: ColumnObstacle,
     showSweetSpot: Boolean,
@@ -609,6 +613,7 @@ private fun DrawScope.drawNationalMallGround(snapshot: GameSnapshot) {
     )
 }
 
+// [自創特色 1] 依風向繪製天空動態氣流線（上升／下沉／順風／逆風）
 private fun DrawScope.drawWindStreaks(snapshot: GameSnapshot) {
     val wind = snapshot.activeWind
     if (wind == WindType.CALM) return
@@ -722,6 +727,7 @@ private fun DrawScope.drawStar(
     drawPath(path, color = color)
 }
 
+// [導覽 4] 繪製銜著紅緞帶立法法案的白頭海鵰：含三段拍翅姿勢、速度傾角、護盾光罩與衝刺金色風錐
 private fun DrawScope.drawEagleWithBill(snapshot: GameSnapshot) {
     val hoverBob = if (snapshot.phase == GamePhase.TITLE || snapshot.phase == GamePhase.READY) {
         sin(snapshot.elapsedTime * 3.2f) * 4.5f

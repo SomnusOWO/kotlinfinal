@@ -18,6 +18,7 @@ enum class SoundEffect {
     BUTTON
 }
 
+// [導覽 5] 100% 程式合成音效（零外部音檔版權問題）：以正弦波、三角波、鋸齒波與雜訊即時產生 9 種 16-bit PCM 音效
 /**
  * Pure-Kotlin 16-bit mono PCM waveform synthesizer (22,050 Hz).
  * Generates zero-copyright retro arcade sound effects without external audio assets.
@@ -53,6 +54,7 @@ object PcmWaveforms {
         return mix(sweep, puff)
     }
 
+    // [導覽 5] 致敬原版 Flappy Bill 的 880Hz -> 1320Hz 雙音得分提示
     private fun synthesizeScore(): ShortArray {
         // Faithful two-note chime inspired by Flappy Bill (880Hz -> 1320Hz)
         val first = renderSweep(0.075f, 880f, 880f, 0.34f, WaveType.TRIANGLE)
@@ -112,6 +114,7 @@ object PcmWaveforms {
         SAWTOOTH
     }
 
+    // [導覽 5] 數學波形振盪器（支援頻率滑音、淡入與指數衰減包絡）
     private fun renderSweep(
         durationSec: Float,
         startFreq: Float,

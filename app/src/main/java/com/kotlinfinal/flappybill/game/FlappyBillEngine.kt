@@ -111,6 +111,7 @@ class FlappyBillEngine(
         }
     }
 
+    // [導覽 3] 拍翅控制：首次點擊由 READY 進入 PLAYING，給予老鷹向上初速並噴發羽毛粒子
     /** Triggers a wing flap (and transitions READY -> PLAYING on first tap). */
     fun flap(): Boolean {
         if (isPaused || phase == GamePhase.TITLE || phase == GamePhase.FALLING || phase == GamePhase.GAME_OVER) {
@@ -132,6 +133,7 @@ class FlappyBillEngine(
         return true
     }
 
+    // [自創特色 3a] 老鷹衝刺 (Dash)：能量滿 100% 時觸發，鎖定水平飛行 (vy = 0)、2.35 倍高速並附帶無敵保護
     /** Activates Eagle Dash when fully charged during active flight. */
     fun triggerDash(): Boolean {
         if (phase != GamePhase.PLAYING || isPaused) return false
@@ -328,6 +330,7 @@ class FlappyBillEngine(
                 kind = ParticleKind.DASH_TRAIL
             )
         } else {
+            // [自創特色 1] 將當前氣流的垂直加速度疊加至重力，真實影響老鷹升降軌跡
             val windAccel = activeWind.verticalAccel * difficulty.windStrengthMultiplier
             eagleVy = min(difficulty.maxFallSpeed, eagleVy + (difficulty.gravity + windAccel) * dt)
             eagleY += eagleVy * dt
@@ -355,7 +358,7 @@ class FlappyBillEngine(
         // Move and collect power-ups
         stepCollectibles(dt, speed, emitted)
 
-        // Check ground impact
+        // [自創特色 2] 觸地判定：若有憲法護盾則彈回安全高度並無敵，否則直接結束本局
         if (eagleY + GameConfig.EAGLE_HEIGHT >= GameConfig.GROUND_Y) {
             if (hasShield) {
                 consumeShield(
@@ -378,7 +381,7 @@ class FlappyBillEngine(
             }
         }
 
-        // Check column collisions (skipped during invulnerability or active dash)
+        // [導覽 3 & 特色 2] 石柱 AABB 碰撞判定（衝刺與無敵期間跳過；有護盾時呼叫 consumeShield 保命）
         if (invulnRemaining <= 0f && dashRemaining <= 0f) {
             val hitLeft = eagleX + GameConfig.HITBOX_PAD_X
             val hitRight = eagleX + GameConfig.EAGLE_WIDTH - GameConfig.HITBOX_PAD_X
@@ -417,7 +420,7 @@ class FlappyBillEngine(
             }
         }
 
-        // Check passed columns for scoring & precision combo
+        // [自創特色 3b] 過柱計分與穿心連擊：飛過柱縫中央 24% 甜區觸發 PERFECT / COMBO (最高 x4) 並加速衝刺充能
         val eagleCenterX = eagleX + GameConfig.EAGLE_WIDTH * 0.5f
         val eagleCenterY = eagleY + GameConfig.EAGLE_HEIGHT * 0.5f
         for (i in columns.indices) {
@@ -487,6 +490,7 @@ class FlappyBillEngine(
         }
     }
 
+    // [自創特色 1a] 動態晝夜更新：每跨 5 分啟動 1.8 秒平滑混色過渡 (phaseBlend)
     private fun updateDayNightCycle(dt: Float, emitted: MutableList<GameEvent>) {
         val target = TimeOfDayPhase.forScore(score)
         if (target != timeOfDay) {
@@ -509,6 +513,7 @@ class FlappyBillEngine(
         }
     }
 
+    // [自創特色 1b] 氣流狀態機：冷卻 -> 1.2 秒氣流預警 (pendingWind) -> 吹風 4.6 秒 (activeWind)
     private fun updateWindCycle(dt: Float) {
         if (score < GameConfig.WIND_MIN_SCORE && activeWind == WindType.CALM && pendingWind == WindType.CALM) {
             return
@@ -636,6 +641,7 @@ class FlappyBillEngine(
         }
     }
 
+    // [自創特色 2] 拾取道具效果：開啟護盾 / 慢動作 5 秒 / 金印直接 +3 分
     private fun applyPowerUp(
         type: PowerUpType,
         x: Float,
@@ -663,6 +669,7 @@ class FlappyBillEngine(
         emitted += GameEvent.PowerUpCollected(type)
     }
 
+    // [自創特色 2] 憲法護盾觸發保命：彈向安全方向、啟動 1.35 秒閃爍無敵與護盾碎裂粒子
     private fun consumeShield(newVy: Float, emitted: MutableList<GameEvent>) {
         hasShield = false
         invulnRemaining = GameConfig.SHIELD_INVULN_DURATION

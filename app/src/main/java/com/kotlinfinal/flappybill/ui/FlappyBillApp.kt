@@ -38,6 +38,7 @@ fun FlappyBillApp() {
 
     var snapshot by remember { mutableStateOf(engine.snapshot()) }
 
+    // [導覽 2] 生命週期監聽：App 切至背景 (ON_PAUSE) 時自動暫停遊戲與音效，返回 (ON_RESUME) 恢復音訊
     DisposableEffect(lifecycleOwner, synthesizer, engine) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
@@ -59,6 +60,7 @@ fun FlappyBillApp() {
         }
     }
 
+    // [導覽 2] 遊戲主迴圈：透過 Compose withFrameNanos 計算每幀 dt，驅動引擎更新、觸發事件音效並刷新畫面快照
     LaunchedEffect(engine, synthesizer) {
         var lastFrameNanos = withFrameNanos { it }
         while (true) {
@@ -97,6 +99,7 @@ fun FlappyBillApp() {
                 }
             )
 
+            // [導覽 2] 畫面狀態路由：於遊戲畫布上方依 GamePhase 切換開始畫面、遊玩 HUD 與遊戲結束畫面
             when (snapshot.phase) {
                 GamePhase.TITLE -> {
                     StartScreen(

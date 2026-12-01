@@ -27,6 +27,7 @@ fun FlappyBillCanvas(
     Canvas(
         modifier = modifier
             .fillMaxSize()
+            // [導覽 4] 即時觸控：使用 awaitFirstDown 在手指按下瞬間拍翅（無放開延遲），並尊重上層 HUD 按鈕消費
             .pointerInput(Unit) {
                 awaitEachGesture {
                     awaitFirstDown(requireUnconsumed = true)
@@ -45,6 +46,7 @@ fun FlappyBillCanvas(
         // Center horizontally if the screen is extra wide beyond MAX_WORLD_WIDTH
         val horizontalOffset = (size.width - adaptiveWidth * scale) * 0.5f
 
+        // [導覽 4] 螢幕自適應縮放與撞擊震動 (withTransform)，確保不同手機比例滿版流暢顯示
         val shakeX = if (snapshot.shakeIntensity > 0f) {
             sin(snapshot.elapsedTime * 75f) * snapshot.shakeIntensity
         } else {

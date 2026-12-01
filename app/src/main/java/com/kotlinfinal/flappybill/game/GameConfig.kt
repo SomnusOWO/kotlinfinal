@@ -6,13 +6,14 @@ package com.kotlinfinal.flappybill.game
  * identically across different phone aspect ratios while keeping physics consistent.
  */
 object GameConfig {
+    // [導覽 3] 虛擬座標系：固定高度 640、寬度隨螢幕比例自適應，確保不同手機跳躍手感一致
     const val WORLD_HEIGHT = 640f
     const val GROUND_Y = 548f
     const val DEFAULT_WORLD_WIDTH = 360f
     const val MIN_WORLD_WIDTH = 300f
     const val MAX_WORLD_WIDTH = 460f
 
-    // Eagle dimensions and forgiving hitbox inset
+    // [導覽 3] 老鷹尺寸與寬容碰撞盒（內縮判定邊界，操作手感更公平）
     const val EAGLE_WIDTH = 44f
     const val EAGLE_HEIGHT = 32f
     const val HITBOX_PAD_X = 9f
@@ -29,7 +30,7 @@ object GameConfig {
     const val MIN_GAP_BOTTOM = 72f
     const val MAX_GAP_STEP = 128f
 
-    // Feature 1: Dynamic Day-Night Cycle & Washington Wind Gusts
+    // [自創特色 1] 華府動態晝夜循環與季節氣流參數
     const val POINTS_PER_PHASE = 5
     const val PHASE_BLEND_DURATION = 1.8f
     const val WIND_MIN_SCORE = 2
@@ -38,7 +39,7 @@ object GameConfig {
     const val WIND_WARNING_DURATION = 1.2f
     const val WIND_ACTIVE_DURATION = 4.6f
 
-    // Feature 2: Presidential Power-Ups
+    // [自創特色 2] 三大總統道具系統參數
     const val SHIELD_INVULN_DURATION = 1.35f
     const val SHIELD_GROUND_BOUNCE_VY = -370f
     const val SLOW_MO_DURATION = 5.0f
@@ -46,7 +47,7 @@ object GameConfig {
     const val GOLDEN_SEAL_BONUS = 3
     const val POWERUP_RADIUS = 16f
 
-    // Feature 3: Precision Combo & Eagle Dash
+    // [自創特色 3] 精準穿心連擊與老鷹衝刺參數
     const val PERFECT_CENTER_TOLERANCE_RATIO = 0.24f
     const val MAX_COMBO_MULTIPLIER = 4
     const val DASH_DURATION = 0.34f

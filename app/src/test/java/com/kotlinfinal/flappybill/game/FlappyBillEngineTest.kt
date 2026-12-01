@@ -27,6 +27,7 @@ private class FakeScoreRepository(
     }
 }
 
+// [導覽 6] 純 Kotlin 遊戲引擎單元測試（共 9 項）：驗證狀態機、撞柱墜落、晝夜氣流、三道具與護盾、衝刺、暫停及難度隔離
 class FlappyBillEngineTest {
 
     @Test

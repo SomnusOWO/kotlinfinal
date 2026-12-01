@@ -133,6 +133,7 @@ class SoundSynthesizer(initialMuted: Boolean = false) {
         }
     }
 
+    // [導覽 5] 單一串流 AudioTrack 背景多聲道混音迴圈：支援多音效重疊且避免超過 Android AudioTrack 上限
     private fun runMixerLoop(audioTrack: AudioTrack) {
         val chunkSize = 512
         val mixBuffer = ShortArray(chunkSize)
